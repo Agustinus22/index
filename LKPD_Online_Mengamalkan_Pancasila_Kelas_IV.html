@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LKPD Online - Mengamalkan Pancasila</title>
+<style>
+:root{
+  --blue:#1e5aa8; --light:#eef6ff; --gold:#f5b82e; --green:#42a85f;
+  --dark:#17324d; --white:#fff; --red:#e85d5d;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Arial,Helvetica,sans-serif;background:#eaf3fb;color:var(--dark);
+  line-height:1.55;
+}
+.container{max-width:1000px;margin:auto;padding:24px}
+.card{
+  background:#fff;border-radius:22px;padding:28px;margin:20px 0;
+  box-shadow:0 8px 24px rgba(23,50,77,.10);border:1px solid #dce9f5;
+}
+.hero{
+  background:linear-gradient(135deg,#1e5aa8,#3b8fd8);color:white;text-align:center;
+  padding:38px 25px;border-radius:25px;box-shadow:0 10px 30px rgba(30,90,168,.25)
+}
+.hero h1{font-size:34px;margin:8px 0}
+.hero h2{font-size:22px;margin:0 0 12px;color:#fff4c5}
+.badge{display:inline-block;background:#f5b82e;color:#17324d;padding:7px 16px;border-radius:30px;font-weight:bold}
+h2{color:var(--blue);margin-top:0}
+h3{color:#245b8d}
+.identity{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
+label{font-weight:bold}
+input[type=text], input[type=date], textarea{
+  width:100%;padding:12px;border:2px solid #cfe0ef;border-radius:12px;
+  font:inherit;margin-top:6px;background:#fbfdff;
+}
+textarea{min-height:90px;resize:vertical}
+.option{
+  display:block;background:#f7fbff;border:1px solid #d7e7f5;padding:12px 14px;
+  border-radius:12px;margin:9px 0;cursor:pointer;transition:.2s;
+}
+.option:hover{background:#eef6ff}
+.option input{margin-right:9px}
+.situation{background:#fff9e8;border-left:6px solid var(--gold);padding:15px;border-radius:12px;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{border:1px solid #cfe0ef;padding:12px;text-align:left}
+th{background:#eaf4ff}
+select{padding:9px;border:2px solid #cfe0ef;border-radius:10px;font:inherit}
+button{
+  border:0;border-radius:13px;padding:13px 20px;font-size:16px;font-weight:bold;
+  cursor:pointer;background:var(--blue);color:white;margin:6px 4px 6px 0;
+}
+button.secondary{background:#f5b82e;color:#17324d}
+button.green{background:var(--green)}
+#result{font-weight:bold;padding:16px;border-radius:12px;background:#eef9f0;display:none}
+.reflection{background:#f6f1ff;border-left:6px solid #8b63c7}
+.commitment{background:#fff5e9;border-left:6px solid #f28c28}
+footer{text-align:center;padding:25px;color:#587086}
+.small{font-size:14px;color:#60798e}
+@media(max-width:700px){
+ .identity,.grid{grid-template-columns:1fr}
+ .hero h1{font-size:27px}
+ .container{padding:12px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <section class="hero">
+    <div class="badge">LKPD ONLINE • PENDIDIKAN PANCASILA</div>
+    <h1>MENGAMALKAN PANCASILA</h1>
+    <h2>Dalam Kehidupan Sehari-hari</h2>
+    <p>Kelas IV SD • Interaktif & Refleksi</p>
+  </section>
+
+  <section class="card">
+    <h2>👤 Identitas Peserta Didik</h2>
+    <div class="identity">
+      <div><label>Nama</label><input id="nama" type="text" placeholder="Tuliskan nama lengkap"></div>
+      <div><label>Kelas</label><input id="kelas" type="text" value="IV"></div>
+      <div><label>Tanggal</label><input id="tanggal" type="date"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎯 Tujuan Pembelajaran</h2>
+    <ol>
+      <li>Menjelaskan contoh pengamalan nilai-nilai Pancasila.</li>
+      <li>Mengidentifikasi perilaku yang sesuai dengan sila-sila Pancasila.</li>
+      <li>Menentukan tindakan yang tepat dalam kehidupan sehari-hari.</li>
+      <li>Membiasakan diri menerapkan nilai Pancasila di rumah dan di sekolah.</li>
+      <li>Merefleksikan pengalaman dalam mengamalkan Pancasila.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>📖 Kegiatan 1 — Yuk, Kenali!</h2>
+    <p>Bacalah setiap situasi, lalu pilih sila yang paling sesuai dan tuliskan alasanmu.</p>
+
+    <div class="situation"><b>Situasi 1:</b> Rani melihat temannya lupa membawa pensil. Rani kemudian meminjamkan salah satu pensilnya kepada temannya.</div>
+    <label>Sila untuk Situasi 1</label>
+    <select id="s1"><option value="">-- pilih --</option><option value="1">Sila 1</option><option value="2">Sila 2</option><option value="3">Sila 3</option><option value="4">Sila 4</option><option value="5">Sila 5</option></select>
+    <textarea id="a1" placeholder="Alasanmu..."></textarea>
+
+    <div class="situation"><b>Situasi 2:</b> Budi dan teman-temannya berdiskusi untuk menentukan ketua kelompok. Semua anggota diberi kesempatan menyampaikan pendapat.</div>
+    <label>Sila untuk Situasi 2</label>
+    <select id="s2"><option value="">-- pilih --</option><option value="1">Sila 1</option><option value="2">Sila 2</option><option value="3">Sila 3</option><option value="4">Sila 4</option><option value="5">Sila 5</option></select>
+    <textarea id="a2" placeholder="Alasanmu..."></textarea>
+
+    <div class="situation"><b>Situasi 3:</b> Sinta melihat halaman kelas kotor. Ia mengajak teman-temannya membersihkan halaman bersama-sama.</div>
+    <label>Sila untuk Situasi 3</label>
+    <select id="s3"><option value="">-- pilih --</option><option value="1">Sila 1</option><option value="2">Sila 2</option><option value="3">Sila 3</option><option value="4">Sila 4</option><option value="5">Sila 5</option></select>
+    <textarea id="a3" placeholder="Alasanmu..."></textarea>
+  </section>
+
+  <section class="card">
+    <h2>✏️ Kegiatan 2 — Pilih Tindakan yang Tepat</h2>
+    <div id="quiz">
+      <div class="situation"><b>1.</b> Temanmu berbeda agama sedang melaksanakan ibadah. Sikapmu adalah...</div>
+      <label class="option"><input type="radio" name="q1" value="A"> Mengganggunya</label>
+      <label class="option"><input type="radio" name="q1" value="B"> Menghormati dan memberikan kesempatan untuk beribadah</label>
+      <label class="option"><input type="radio" name="q1" value="C"> Mengajak bermain</label>
+      <label class="option"><input type="radio" name="q1" value="D"> Menertawakannya</label>
+
+      <div class="situation"><b>2.</b> Saat kerja kelompok, pendapatmu berbeda dengan teman. Kamu sebaiknya...</div>
+      <label class="option"><input type="radio" name="q2" value="A"> Memaksakan pendapat</label>
+      <label class="option"><input type="radio" name="q2" value="B"> Marah kepada teman</label>
+      <label class="option"><input type="radio" name="q2" value="C"> Mendengarkan pendapat teman dan bermusyawarah</label>
+      <label class="option"><input type="radio" name="q2" value="D"> Meninggalkan kelompok</label>
+
+      <div class="situation"><b>3.</b> Kamu melihat temanmu kesulitan membawa buku. Kamu...</div>
+      <label class="option"><input type="radio" name="q3" value="A"> Membiarkannya</label>
+      <label class="option"><input type="radio" name="q3" value="B"> Menertawakannya</label>
+      <label class="option"><input type="radio" name="q3" value="C"> Membantu membawakan sebagian bukunya</label>
+      <label class="option"><input type="radio" name="q3" value="D"> Menyuruh teman lain membantu</label>
+
+      <div class="situation"><b>4.</b> Saat piket kelas, temanmu tidak hadir. Kamu...</div>
+      <label class="option"><input type="radio" name="q4" value="A"> Tidak mau membersihkan kelas</label>
+      <label class="option"><input type="radio" name="q4" value="B"> Mengajak anggota kelompok lain bekerja sama</label>
+      <label class="option"><input type="radio" name="q4" value="C"> Pulang lebih awal</label>
+      <label class="option"><input type="radio" name="q4" value="D"> Menyalahkan teman tersebut</label>
+
+      <div class="situation"><b>5.</b> Ketika bermain bersama teman, kamu kalah. Sikap yang tepat adalah...</div>
+      <label class="option"><input type="radio" name="q5" value="A"> Marah</label>
+      <label class="option"><input type="radio" name="q5" value="B"> Menyalahkan teman</label>
+      <label class="option"><input type="radio" name="q5" value="C"> Menerima hasil permainan dengan sportif</label>
+      <label class="option"><input type="radio" name="q5" value="D"> Tidak mau bermain lagi</label>
+    </div>
+    <button onclick="checkQuiz()">🔎 Periksa Jawaban</button>
+    <div id="result"></div>
+  </section>
+
+  <section class="card">
+    <h2>🔗 Kegiatan 3 — Pasangkan!</h2>
+    <p>Pilih sila yang sesuai dengan setiap perilaku.</p>
+    <table>
+      <tr><th>No.</th><th>Perilaku</th><th>Pilihan Sila</th></tr>
+      <tr><td>1</td><td>Menghormati teman yang sedang beribadah</td><td><select class="match"><option value="">--</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></td></tr>
+      <tr><td>2</td><td>Menolong teman yang mengalami kesulitan</td><td><select class="match"><option value="">--</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></td></tr>
+      <tr><td>3</td><td>Menjaga persatuan dengan tidak membeda-bedakan teman</td><td><select class="match"><option value="">--</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></td></tr>
+      <tr><td>4</td><td>Bermusyawarah menentukan ketua kelas</td><td><select class="match"><option value="">--</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></td></tr>
+      <tr><td>5</td><td>Bersikap adil kepada semua teman</td><td><select class="match"><option value="">--</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></td></tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>💡 Kegiatan 4 — Apa yang Akan Kamu Lakukan?</h2>
+    <div class="situation"><b>Kasus 1:</b> Saat istirahat, kamu melihat dua temanmu bertengkar karena berbeda pendapat dalam permainan.</div>
+    <textarea placeholder="Tindakanmu..."></textarea>
+    <div class="situation"><b>Kasus 2:</b> Di rumah, adikmu meminta bantuan ketika kamu sedang bermain.</div>
+    <textarea placeholder="Tindakanmu..."></textarea>
+    <div class="situation"><b>Kasus 3:</b> Ada teman baru di kelas yang belum memiliki teman bermain.</div>
+    <textarea placeholder="Tindakanmu..."></textarea>
+  </section>
+
+  <section class="card">
+    <h2>🌟 Kegiatan 5 — Tantangan 5 Hari</h2>
+    <p>Centang jika kamu sudah melakukannya.</p>
+    <table>
+      <tr><th>Hari</th><th>Kegiatan</th><th>Sudah?</th></tr>
+      <tr><td>Senin</td><td>Membantu orang tua di rumah</td><td><input type="checkbox"></td></tr>
+      <tr><td>Selasa</td><td>Menghormati perbedaan dengan teman</td><td><input type="checkbox"></td></tr>
+      <tr><td>Rabu</td><td>Menjaga kebersihan lingkungan</td><td><input type="checkbox"></td></tr>
+      <tr><td>Kamis</td><td>Bermusyawarah sebelum mengambil keputusan</td><td><input type="checkbox"></td></tr>
+      <tr><td>Jumat</td><td>Berbagi atau membantu orang yang membutuhkan</td><td><input type="checkbox"></td></tr>
+    </table>
+    <label>⭐ Pengalaman yang paling berkesan</label>
+    <textarea placeholder="Ceritakan pengalamanmu..."></textarea>
+  </section>
+
+  <section class="card reflection">
+    <h2>💭 Refleksi Diriku</h2>
+    <label>1. Perilaku Pancasila yang sudah sering saya lakukan adalah...</label>
+    <textarea></textarea>
+    <label>2. Perilaku Pancasila yang masih perlu saya tingkatkan adalah...</label>
+    <textarea></textarea>
+    <label>3. Setelah mengerjakan LKPD ini, saya memahami bahwa...</label>
+    <textarea></textarea>
+    <label>4. Mulai hari ini saya berjanji akan...</label>
+    <textarea></textarea>
+    <p><b>😊 Perasaanku setelah belajar:</b></p>
+    <label class="option"><input type="radio" name="feel" value="Sangat senang"> 😄 Sangat senang</label>
+    <label class="option"><input type="radio" name="feel" value="Senang"> 🙂 Senang</label>
+    <label class="option"><input type="radio" name="feel" value="Cukup senang"> 😐 Cukup senang</label>
+    <label class="option"><input type="radio" name="feel" value="Masih perlu belajar lagi"> 😕 Masih perlu belajar lagi</label>
+  </section>
+
+  <section class="card commitment">
+    <h2>🏆 Aku Bisa Mengamalkan Pancasila!</h2>
+    <p><b>Tuliskan satu tindakan nyata yang akan kamu lakukan besok.</b></p>
+    <textarea placeholder="Besok saya akan..."></textarea>
+    <h3>🌈 Pesan Hari Ini</h3>
+    <p><b>Pancasila bukan hanya untuk dihafalkan, tetapi untuk diamalkan dalam kehidupan sehari-hari.</b></p>
+    <p><b>Mulai dari hal kecil, mulai dari diri sendiri!</b></p>
+  </section>
+
+  <section class="card">
+    <button class="green" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+    <button class="secondary" onclick="saveProgress()">💾 Simpan Isian di Perangkat</button>
+    <button onclick="loadProgress()">↩️ Muat Isian Tersimpan</button>
+    <p class="small">Catatan: penyimpanan dilakukan di perangkat/browser yang digunakan dan tidak mengirim data ke server.</p>
+  </section>
+
+  <footer>LKPD Online Pendidikan Pancasila • Kelas IV SD</footer>
+</div>
+
+<script>
+function checkQuiz(){
+  const key={q1:"B",q2:"C",q3:"C",q4:"B",q5:"C"};
+  let score=0, answered=0;
+  Object.keys(key).forEach(q=>{
+    const el=document.querySelector('input[name="'+q+'"]:checked');
+    if(el){answered++; if(el.value===key[q])score++;}
+  });
+  const result=document.getElementById('result');
+  result.style.display='block';
+  result.innerHTML = answered<5
+    ? `Kamu baru menjawab ${answered} dari 5 soal. Yuk lengkapi semua jawaban!`
+    : `Hasilmu: <strong>${score}/5</strong> benar. ${score===5?"Hebat! Kamu sudah memahami tindakan yang sesuai dengan nilai Pancasila.":"Bagus! Periksa kembali soal yang masih kurang tepat."}`;
+}
+function allFields(){
+  return [...document.querySelectorAll('input[type=text],input[type=date],textarea,select')];
+}
+function saveProgress(){
+  const data={};
+  allFields().forEach((el,i)=>data['f'+i]=el.value);
+  document.querySelectorAll('input[type=checkbox]').forEach((el,i)=>data['c'+i]=el.checked);
+  document.querySelectorAll('input[type=radio]').forEach((el,i)=>{if(el.checked)data['r'+i]=true;});
+  localStorage.setItem('lkpdPancasila',JSON.stringify(data));
+  alert('Isian LKPD berhasil disimpan di perangkat ini.');
+}
+function loadProgress(){
+  const data=JSON.parse(localStorage.getItem('lkpdPancasila')||'null');
+  if(!data){alert('Belum ada isian yang tersimpan.');return;}
+  allFields().forEach((el,i)=>{if(data['f'+i]!==undefined)el.value=data['f'+i];});
+  document.querySelectorAll('input[type=checkbox]').forEach((el,i)=>el.checked=!!data['c'+i]);
+  document.querySelectorAll('input[type=radio]').forEach((el,i)=>el.checked=!!data['r'+i]);
+  alert('Isian tersimpan berhasil dimuat.');
+}
+</script>
+</body>
+</html>
